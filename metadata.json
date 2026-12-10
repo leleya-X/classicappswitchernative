@@ -12,7 +12,7 @@
   ],
   "url": "https://github.com/leleya-X/classicappswitchernative",
   "version": 15,
-  "version-name": "4.0.0-native",
+  "version-name": "4.0.0 Native",
   "gettext-domain": "classic-app-switcher-native",
   "settings-schema": "org.gnome.shell.extensions.classic-app-switcher-native"
 }

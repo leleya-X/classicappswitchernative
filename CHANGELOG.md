@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 We go to the next version after each release on the
 [GNOME Shell Extensions website] (https://extensions.gnome.org/).
 
-## [4.0.0-native] - 2026-12-10
+## [4.0.0 Native] - 2026-12-10
 
 Simplified, system-native fork.
 
