@@ -18,7 +18,7 @@ export default class ClassicAppSwitcherPrefs extends ExtensionPreferences {
             Gdk.Display.get_default()
         );
         iconTheme.add_resource_path(
-            '/org/gnome/shell/extensions/classic-app-switcher/icons'
+            '/org/gnome/shell/extensions/classic-app-switcher-native/icons'
         );
 
         window._settings = this.getSettings();

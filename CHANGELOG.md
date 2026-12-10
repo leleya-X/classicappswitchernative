@@ -9,6 +9,9 @@ We go to the next version after each release on the
 
 Simplified, system-native fork.
 
+- Independent UUID and settings schema for extensions.gnome.org:
+  `classic-app-switcher-native@leleya-X`.
+
 ### Changed
 
 - Use the standard `PanelMenu.Button` menu instead of a manually managed

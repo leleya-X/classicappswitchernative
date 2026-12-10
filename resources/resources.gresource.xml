@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gresources>
+  <gresource prefix="/org/gnome/shell/extensions/classic-app-switcher-native">
+    <file>icons/changes-prevent-symbolic.svg</file>
+    <file>icons/dialog-information-symbolic.svg</file>
+    <file>icons/dialog-warning-symbolic.svg</file>
+    <file>icons/diamond-filled-symbolic.svg</file>
+    <file>icons/diamond-outline-thick-symbolic.svg</file>
+    <file>icons/focus-top-bar-symbolic.svg</file>
+    <file>icons/github-logo-symbolic.svg</file>
+    <file>icons/happy-computer-symbolic.svg</file>
+    <file>icons/help-about-symbolic.svg</file>
+    <file>icons/info-outline-symbolic.svg</file>
+    <file>icons/keyboard-shortcuts-symbolic.svg</file>
+    <file>icons/license-copyright-symbolic.svg</file>
+    <file>icons/license-symbolic.svg</file>
+    <file>icons/shell-overview-symbolic.svg</file>
+    <file>icons/system-run-symbolic.svg</file>
+    <file>icons/user-accessibility-symbolic.svg</file>
+    <file>icons/user-desktop-symbolic.svg</file>
+  </gresource>
+</gresources>

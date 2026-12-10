@@ -13,7 +13,7 @@ import * as WindowManager from './windowManager.js';
 import {addScrolledSection, populateWorkspaceSubmenu} from './menuUtils.js';
 
 const RESOURCE_BASE =
-    'resource:///org/gnome/shell/extensions/classic-app-switcher/icons';
+    'resource:///org/gnome/shell/extensions/classic-app-switcher-native/icons';
 
 /**
  * Create the right-click context menu.

@@ -1,5 +1,5 @@
 {
-  "uuid": "classic-app-switcher@mr-pixel-dev",
+  "uuid": "classic-app-switcher-native@leleya-X",
   "name": "Classic App Switcher Native",
   "description": "A system-native, simplified fork of Classic App Switcher. Uses standard GNOME Shell menus and widgets, without global keybinding or prototype patches.",
   "shell-version": [
@@ -13,6 +13,6 @@
   "url": "https://github.com/leleya-X/classicappswitchernative",
   "version": 15,
   "version-name": "4.0.0-native",
-  "gettext-domain": "classic-app-switcher",
-  "settings-schema": "org.gnome.shell.extensions.classic-app-switcher"
+  "gettext-domain": "classic-app-switcher-native",
+  "settings-schema": "org.gnome.shell.extensions.classic-app-switcher-native"
 }

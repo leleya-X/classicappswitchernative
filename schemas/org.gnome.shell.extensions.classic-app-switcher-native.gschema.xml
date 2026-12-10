@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="classic-app-switcher">
-  <schema id="org.gnome.shell.extensions.classic-app-switcher" path="/org/gnome/shell/extensions/classic-app-switcher/">
+<schemalist gettext-domain="classic-app-switcher-native">
+  <schema id="org.gnome.shell.extensions.classic-app-switcher-native" path="/org/gnome/shell/extensions/classic-app-switcher-native/">
     <key name="show-label" type="b">
       <default>true</default>
       <summary>Show application name</summary>

@@ -69,19 +69,24 @@ make install
 Then log out and back in: GNOME Shell caches extension modules for the whole
 session, so a Wayland session cannot hot-reload them.
 
-Build a zip instead:
+## Publishing to extensions.gnome.org
+
+`make pack` produces the upload package:
 
 ```bash
 make pack
-gnome-extensions install --force \
-  build/classic-app-switcher@mr-pixel-dev.shell-extension.zip
+# build/classic-app-switcher-native@leleya-X.shell-extension.zip
 ```
+
+The package intentionally does not contain `schemas/gschemas.compiled`;
+extensions.gnome.org builds the schema itself for GNOME 45+ packages. Upload
+the zip plus at least one screenshot in the EGO submission form.
 
 ## Notes
 
-- This fork keeps the upstream UUID (`classic-app-switcher@mr-pixel-dev`).
-  It replaces the upstream extension and cannot be installed alongside it.
-  An update from extensions.gnome.org will overwrite these changes.
+- The extension uses its own UUID (`classic-app-switcher-native@leleya-X`),
+  settings schema and GResource path, so it can be installed alongside the
+  upstream Classic App Switcher without conflicting with it.
 - The extension does not change GNOME-wide settings. Notification-list and
   clipboard shortcuts are left for the user to configure.
 - The menus are standard `PopupMenu`s, so shell themes and Blur My Shell work

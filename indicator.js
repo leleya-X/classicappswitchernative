@@ -17,7 +17,7 @@ import * as EventHandlers from './eventHandlers.js';
 import * as SwitcherMenu from './switcherMenu.js';
 
 const RESOURCE_BASE =
-    'resource:///org/gnome/shell/extensions/classic-app-switcher/icons';
+    'resource:///org/gnome/shell/extensions/classic-app-switcher-native/icons';
 
 export const ClassicAppSwitcher = GObject.registerClass(
     class ClassicAppSwitcher extends PanelMenu.Button {
