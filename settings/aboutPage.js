@@ -136,6 +136,9 @@ export class AboutPage extends Adw.PreferencesPage {
         const titleLabel = new Gtk.Label({
             label: this._metadata.name,
             use_markup: true,
+            wrap: true,
+            justify: Gtk.Justification.CENTER,
+            max_width_chars: 30,
             halign: Gtk.Align.CENTER,
         });
         titleLabel.add_css_class('title-1');
