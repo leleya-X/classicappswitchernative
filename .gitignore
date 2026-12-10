@@ -1,0 +1,7 @@
+build/
+schemas/gschemas.compiled
+*.shell-extension.zip
+*.zip
+__pycache__/
+.vscode/
+.idea/

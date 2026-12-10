@@ -1,0 +1,24 @@
+## Credits
+
+This project is a simplified, system-native fork of **Classic App Switcher**.
+
+**Original extension:**
+- Primary development and design by Mr Pixel (mr-pixel-dev@users.noreply.github.com)
+- AI assistance from Anthropic's Claude and xAI's Grok for code generation,
+  debugging and general bantz & lolz 😆
+- Original project: https://github.com/mr-pixel-dev/classic-app-switcher
+
+**Native fork:**
+- Maintenance and simplification by leleya-X
+  (https://github.com/leleya-X)
+
+**Built with:**
+- GNOME Shell APIs (GPL-3.0)
+- Standard extension patterns from GNOME Shell Extensions documentation
+
+**Special Thanks:**
+- The GNOME Shell development team for excellent documentation
+- The folks at Infinite Mac (https://infinitemac.org/) for allowing us to
+  relive those Classic Mac days via their web-based virtualisation
+  (Go SheepShaver! 🐑 Baaah)
+- All upstream testers and contributors
