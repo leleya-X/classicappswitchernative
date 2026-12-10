@@ -133,6 +133,7 @@ export class PanelPage extends Adw.PreferencesPage {
                 'Set the offset to <b>10</b> to place the button at the very end of the top panel'
             ),
             wrap: true,
+            max_width_chars: 60,
             xalign: 0,
             hexpand: true,
             use_markup: true,

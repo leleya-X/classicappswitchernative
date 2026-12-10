@@ -145,6 +145,9 @@ export class AboutPage extends Adw.PreferencesPage {
         const subtitleLabel = new Gtk.Label({
             label: this._metadata.description,
             use_markup: true,
+            wrap: true,
+            justify: Gtk.Justification.CENTER,
+            max_width_chars: 60,
             halign: Gtk.Align.CENTER,
         });
         subtitleLabel.add_css_class(
