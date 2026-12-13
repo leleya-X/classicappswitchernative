@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 We go to the next version after each release on the
 [GNOME Shell Extensions website] (https://extensions.gnome.org/).
 
+## [4.0.2] - 2026-12-13
+
+- Show workspace targets directly in the menu instead of an inline
+  `PopupSubMenuMenuItem`. The shell's submenu height animation fights with
+  the menu's max-height and scrollable app list, which made the submenu
+  visibly tremble.
+
 ## [4.0.1] - 2026-12-13
 
 - Fix the context menu opening with empty content when hovering over the

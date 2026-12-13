@@ -9,7 +9,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import * as WindowManager from './windowManager.js';
-import {addScrolledSection, populateWorkspaceSubmenu} from './menuUtils.js';
+import {addScrolledSection, populateWorkspaceSection} from './menuUtils.js';
 
 /**
  * Build the persistent parts of the switcher menu.
@@ -49,16 +49,8 @@ export function createSwitcherMenu(switcher) {
     );
     switcher._actionsSection.addMenuItem(switcher._quitItem);
 
-    switcher._separator = new PopupMenu.PopupSeparatorMenuItem();
-    menu.addMenuItem(switcher._separator, 2);
-
     switcher._workspaceSection = new PopupMenu.PopupMenuSection();
-    menu.addMenuItem(switcher._workspaceSection, 3);
-
-    switcher._workspaceSubmenu = new PopupMenu.PopupSubMenuMenuItem(
-        _('Move to Workspace')
-    );
-    switcher._workspaceSection.addMenuItem(switcher._workspaceSubmenu);
+    menu.addMenuItem(switcher._workspaceSection, 2);
 }
 
 /**
@@ -90,14 +82,12 @@ export function updateMenu(switcher, app) {
     switcher._showAllItem.visible = windows.some(win => win.minimized);
 
     if (app) {
-        populateWorkspaceSubmenu(switcher._workspaceSubmenu, index =>
+        populateWorkspaceSection(switcher._workspaceSection, index =>
             WindowManager.moveAppToWorkspace(switcher, index)
         );
     } else {
-        switcher._workspaceSubmenu.visible = false;
+        switcher._workspaceSection.visible = false;
     }
-
-    switcher._separator.visible = switcher._workspaceSubmenu.visible;
 }
 
 /**
