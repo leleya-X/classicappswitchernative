@@ -28,7 +28,13 @@ export function createContextMenu(switcher) {
     );
     menu.actor.hide();
     Main.uiGroup.add_child(menu.actor);
-    Main.panel.menuManager.addMenu(menu);
+
+    // Keep the context menu out of Main.panel.menuManager: that manager opens
+    // the menu it finds for a panel button on hover. With both menus registered
+    // under the same source actor, sweeping over the button opened the context
+    // menu without its content (only the persistent workspace submenu).
+    switcher._contextMenuManager = new PopupMenu.PopupMenuManager(switcher);
+    switcher._contextMenuManager.addMenu(menu);
 
     menu.connectObject(
         'open-state-changed',
@@ -192,7 +198,8 @@ export function destroyContextMenu(switcher) {
     if (!menu)
         return;
 
-    Main.panel.menuManager.removeMenu(menu);
+    switcher._contextMenuManager?.removeMenu(menu);
+    switcher._contextMenuManager = null;
     menu.destroy();
     switcher._contextMenu = null;
 }
