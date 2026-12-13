@@ -9,8 +9,9 @@ We go to the next version after each release on the
 
 - Keep the "Move to Workspace" submenu and fix its trembling: add the
   submenu item directly to the menu instead of wrapping it in a
-  `PopupMenuSection`, and avoid rebuilding menu content while the menu or
-  submenu is open.
+  `PopupMenuSection`, avoid rebuilding menu content while the menu or
+  submenu is open, and leave room below the scrollable lists so the submenu
+  does not force them to resize during its animation.
 
 ## [4.0.1] - 2026-12-13
 
