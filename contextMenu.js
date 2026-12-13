@@ -10,7 +10,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import * as WindowManager from './windowManager.js';
-import {addScrolledSection, populateWorkspaceSection} from './menuUtils.js';
+import {addScrolledSection, populateWorkspaceSubmenu} from './menuUtils.js';
 
 const RESOURCE_BASE =
     'resource:///org/gnome/shell/extensions/classic-app-switcher-native/icons';
@@ -62,8 +62,13 @@ export function createContextMenu(switcher) {
     switcher._contextActionsSection = new PopupMenu.PopupMenuSection();
     menu.addMenuItem(switcher._contextActionsSection, 0);
 
-    switcher._contextWorkspaceSection = new PopupMenu.PopupMenuSection();
-    menu.addMenuItem(switcher._contextWorkspaceSection, 2);
+    switcher._contextSeparator = new PopupMenu.PopupSeparatorMenuItem();
+    menu.addMenuItem(switcher._contextSeparator, 2);
+
+    switcher._contextWorkspaceSubmenu = new PopupMenu.PopupSubMenuMenuItem(
+        _('Move to Workspace')
+    );
+    menu.addMenuItem(switcher._contextWorkspaceSubmenu, 3);
 }
 
 /**
@@ -106,9 +111,11 @@ export function buildContextMenuContent(switcher, app) {
     });
     switcher._contextActionsSection.addMenuItem(settingsItem);
 
-    populateWorkspaceSection(switcher._contextWorkspaceSection, index =>
+    populateWorkspaceSubmenu(switcher._contextWorkspaceSubmenu, index =>
         WindowManager.moveWindowToWorkspace(switcher, index)
     );
+    switcher._contextSeparator.visible =
+        switcher._contextWorkspaceSubmenu.visible;
 
     buildWindowList(switcher, app);
 }

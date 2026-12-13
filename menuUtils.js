@@ -32,27 +32,24 @@ export function addScrolledSection(menu, position, content, styleClass) {
 }
 
 /**
- * Fill a section with one item per workspace.
+ * Fill a "Move to Workspace" submenu with one item per workspace.
  *
- * Using a flat section instead of an inline submenu avoids the shell's
- * submenu height animation fighting with the menu's max-height and the
- * scrollable application list.
- *
- * @param {PopupMenu.PopupMenuSection} section
+ * @param {PopupMenu.PopupSubMenuMenuItem} submenu
  * @param {(index: number) => void} onSelect
  */
-export function populateWorkspaceSection(section, onSelect) {
+export function populateWorkspaceSubmenu(submenu, onSelect) {
     const workspaceManager = global.workspace_manager;
     const currentWorkspace = workspaceManager.get_active_workspace();
 
-    section.removeAll();
-    section.visible = workspaceManager.n_workspaces > 1;
-    if (!section.visible)
+    // Never rebuild the items while the submenu is open: removing them under
+    // the pointer makes the submenu resize/reposition on every update.
+    if (submenu.menu.isOpen)
         return;
 
-    section.addMenuItem(
-        new PopupMenu.PopupSeparatorMenuItem(_('Move to Workspace'))
-    );
+    submenu.menu.removeAll();
+    submenu.visible = workspaceManager.n_workspaces > 1;
+    if (!submenu.visible)
+        return;
 
     for (let i = 0; i < workspaceManager.n_workspaces; i++) {
         const workspace = workspaceManager.get_workspace_by_index(i);
@@ -66,6 +63,6 @@ export function populateWorkspaceSection(section, onSelect) {
                 : PopupMenu.Ornament.NO_DOT
         );
         item.connect('activate', () => onSelect(i));
-        section.addMenuItem(item);
+        submenu.menu.addMenuItem(item);
     }
 }

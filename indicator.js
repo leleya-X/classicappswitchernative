@@ -176,7 +176,8 @@ export const ClassicAppSwitcher = GObject.registerClass(
             }
 
             SwitcherMenu.updateMenu(this, app);
-            SwitcherMenu.buildApplicationList(this);
+            if (!this.menu.isOpen)
+                SwitcherMenu.buildApplicationList(this);
         }
 
         _applySettings() {

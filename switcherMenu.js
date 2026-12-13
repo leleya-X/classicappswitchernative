@@ -9,7 +9,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import * as WindowManager from './windowManager.js';
-import {addScrolledSection, populateWorkspaceSection} from './menuUtils.js';
+import {addScrolledSection, populateWorkspaceSubmenu} from './menuUtils.js';
 
 /**
  * Build the persistent parts of the switcher menu.
@@ -49,8 +49,13 @@ export function createSwitcherMenu(switcher) {
     );
     switcher._actionsSection.addMenuItem(switcher._quitItem);
 
-    switcher._workspaceSection = new PopupMenu.PopupMenuSection();
-    menu.addMenuItem(switcher._workspaceSection, 2);
+    switcher._separator = new PopupMenu.PopupSeparatorMenuItem();
+    menu.addMenuItem(switcher._separator, 2);
+
+    switcher._workspaceSubmenu = new PopupMenu.PopupSubMenuMenuItem(
+        _('Move to Workspace')
+    );
+    menu.addMenuItem(switcher._workspaceSubmenu, 3);
 }
 
 /**
@@ -59,6 +64,10 @@ export function createSwitcherMenu(switcher) {
  * @param {Shell.App|null} app
  */
 export function updateMenu(switcher, app) {
+    // Changing visibility/labels under an open submenu also moves it.
+    if (switcher._workspaceSubmenu?.menu.isOpen)
+        return;
+
     const tracker = Shell.WindowTracker.get_default();
     const workspace = global.workspace_manager.get_active_workspace();
     const windows = WindowManager.getWorkspaceWindows(workspace);
@@ -82,12 +91,14 @@ export function updateMenu(switcher, app) {
     switcher._showAllItem.visible = windows.some(win => win.minimized);
 
     if (app) {
-        populateWorkspaceSection(switcher._workspaceSection, index =>
+        populateWorkspaceSubmenu(switcher._workspaceSubmenu, index =>
             WindowManager.moveAppToWorkspace(switcher, index)
         );
     } else {
-        switcher._workspaceSection.visible = false;
+        switcher._workspaceSubmenu.visible = false;
     }
+
+    switcher._separator.visible = switcher._workspaceSubmenu.visible;
 }
 
 /**

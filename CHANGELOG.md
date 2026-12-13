@@ -7,10 +7,10 @@ We go to the next version after each release on the
 
 ## [4.0.2] - 2026-12-13
 
-- Show workspace targets directly in the menu instead of an inline
-  `PopupSubMenuMenuItem`. The shell's submenu height animation fights with
-  the menu's max-height and scrollable app list, which made the submenu
-  visibly tremble.
+- Keep the "Move to Workspace" submenu and fix its trembling: add the
+  submenu item directly to the menu instead of wrapping it in a
+  `PopupMenuSection`, and avoid rebuilding menu content while the menu or
+  submenu is open.
 
 ## [4.0.1] - 2026-12-13
 
