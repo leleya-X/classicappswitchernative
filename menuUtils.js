@@ -3,6 +3,7 @@
 import St from 'gi://St';
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 /**
@@ -20,9 +21,21 @@ export function addScrolledSection(menu, position, content, styleClass) {
         hscrollbar_policy: St.PolicyType.NEVER,
         vscrollbar_policy: St.PolicyType.EXTERNAL,
         x_expand: true,
-        y_expand: true,
     });
     scrollView.add_child(content.actor);
+
+    // Size the list to its content once, capped relative to the work area.
+    // With y_expand the list always filled the menu's max-height, so
+    // expanding the workspace submenu had to shrink it frame by frame.
+    const workArea = Main.layoutManager.getWorkAreaForMonitor(
+        Main.layoutManager.primaryIndex
+    );
+    const scaleFactor = St.ThemeContext.get_for_stage(
+        global.stage
+    ).scale_factor;
+    const maxHeight = Math.round((workArea.height * 0.45) / scaleFactor);
+    const [, naturalHeight] = content.actor.get_preferred_height(-1);
+    scrollView.height = Math.min(naturalHeight || maxHeight, maxHeight);
 
     const section = new PopupMenu.PopupMenuSection();
     section.box.add_child(scrollView);
