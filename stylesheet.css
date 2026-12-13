@@ -56,10 +56,4 @@
 .classic-app-switcher-menu .app-list-scrollview,
 .classic-app-switcher-context-menu .window-list-scrollview {
   -st-vfade-offset: 2.375em;
-  /* Keep the list at a stable height while the workspace submenu expands.
-     With only a max-height the list is still resized on every animation
-     frame, which makes the application rows tremble. */
-  height: 20em;
-  min-height: 20em;
-  max-height: 20em;
 }
