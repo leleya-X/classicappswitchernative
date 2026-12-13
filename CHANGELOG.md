@@ -5,14 +5,14 @@ All notable changes to this project will be documented in this file.
 We go to the next version after each release on the
 [GNOME Shell Extensions website] (https://extensions.gnome.org/).
 
-## [4.0.1 Native] - 2026-12-13
+## [4.0.1] - 2026-12-13
 
 - Fix the context menu opening with empty content when hovering over the
   panel button while another panel menu is open.
 - Fix preferences content clipping at the minimum window width.
 - Use an EGO-compatible version name.
 
-## [4.0.0 Native] - 2026-12-10
+## [4.0.0] - 2026-12-10
 
 Simplified, system-native fork.
 
